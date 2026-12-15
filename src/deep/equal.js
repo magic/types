@@ -18,29 +18,54 @@ import {
  * @returns {boolean}
  */
 /**
+ * @typedef {object} EqualOptions
+ * @property {boolean} [strict] compare array elements in place
+ * @property {boolean} [arrayOrderStrict] element order is significant
+ */
+
+/**
  * @overload
  * @param {unknown} a
  * @returns {(c: unknown) => boolean}
  */
 /**
+ * @overload
  * @param {unknown} a
- * @param {unknown} [b]
- * @param {object} [options]
+ * @param {unknown} b
+ * @param {EqualOptions} [options]
  * @param {boolean} [options.strict=false]
  * @param {boolean} [options.arrayOrderStrict=false]
- * @returns {boolean | ((c: unknown) => boolean)}
+ * @returns {boolean}
  */
-export const equal = (a, b, options = {}) => {
-  const { strict = false, arrayOrderStrict = false } = options
+export const equal = (a, ...rest) => {
+  const [b, options = {}] = rest
 
-  // curry
-  if (isUndefined(b)) {
+  // curry — only when no second argument was passed at all. Testing the VALUE
+  // instead (`isUndefined(b)`) made `equal(x, undefined)` return a predicate,
+  // and a predicate is truthy: inside a comparison that reads as "equal", which
+  // is how arrays of different lengths used to compare equal (see eq()).
+  if (rest.length === 0) {
     if (isUndefined(a)) {
       return true
     }
 
-    return c => equal(a, c)
+    return c => equal(a, c, options)
   }
+
+  return eq(a, b, options)
+}
+
+/**
+ * The comparison itself — no curry, so every branch returns a boolean and a
+ * missing counterpart compares as unequal rather than as a truthy function.
+ *
+ * @param {unknown} a
+ * @param {unknown} b
+ * @param {EqualOptions} [options]
+ * @returns {boolean}
+ */
+const eq = (a, b, options = {}) => {
+  const { strict = false, arrayOrderStrict = false } = options
 
   if (isNull(b)) {
     return a === b
@@ -91,13 +116,16 @@ export const equal = (a, b, options = {}) => {
   }
 
   if (isArray(a) && isArray(b)) {
+    if (a.length !== b.length) {
+      return false
+    }
+
     // Sort shallow copies, never the inputs: equal() is a pure predicate
     // and callers may pass shared (or identical) references.
     const left = !strict && !arrayOrderStrict ? [...a].sort() : a
     const right = !strict && !arrayOrderStrict ? [...b].sort() : b
 
-    const allEqual = !left.some((v, i) => !equal(v, right[i]))
-    return allEqual
+    return !left.some((v, i) => !eq(v, right[i], options))
   }
 
   if (isObjectNative(a) && isObjectNative(b)) {
@@ -126,7 +154,7 @@ export const equal = (a, b, options = {}) => {
 
     // equivalent values for every corresponding key, and
     // ~~~ possibly expensive deep test
-    return !ka.some(key => !equal(aObj[key], bObj[key]))
+    return !ka.some(key => !eq(aObj[key], bObj[key], options))
   }
 
   return typeof a === typeof b
