@@ -16,6 +16,22 @@ export const is: {
      * @returns {(c: unknown) => boolean}
      */
     (a: unknown): (c: unknown) => boolean
+    /**
+     * @overload
+     * @param {unknown} a
+     * @param {unknown} b
+     * @param {EqualOptions} [options]
+     * @param {boolean} [options.strict=false]
+     * @param {boolean} [options.arrayOrderStrict=false]
+     * @returns {boolean}
+     */
+    (
+      a: unknown,
+      b: unknown,
+      options?: EqualOptions,
+      strict?: boolean,
+      arrayOrderStrict?: boolean,
+    ): boolean
   }
   deepEqual: {
     /**
@@ -31,6 +47,22 @@ export const is: {
      * @returns {(c: unknown) => boolean}
      */
     (a: unknown): (c: unknown) => boolean
+    /**
+     * @overload
+     * @param {unknown} a
+     * @param {unknown} b
+     * @param {EqualOptions} [options]
+     * @param {boolean} [options.strict=false]
+     * @param {boolean} [options.arrayOrderStrict=false]
+     * @returns {boolean}
+     */
+    (
+      a: unknown,
+      b: unknown,
+      options?: EqualOptions,
+      strict?: boolean,
+      arrayOrderStrict?: boolean,
+    ): boolean
   }
   deepEq: {
     /**
@@ -46,6 +78,22 @@ export const is: {
      * @returns {(c: unknown) => boolean}
      */
     (a: unknown): (c: unknown) => boolean
+    /**
+     * @overload
+     * @param {unknown} a
+     * @param {unknown} b
+     * @param {EqualOptions} [options]
+     * @param {boolean} [options.strict=false]
+     * @param {boolean} [options.arrayOrderStrict=false]
+     * @returns {boolean}
+     */
+    (
+      a: unknown,
+      b: unknown,
+      options?: EqualOptions,
+      strict?: boolean,
+      arrayOrderStrict?: boolean,
+    ): boolean
   }
   isDeepDifferent: {
     /**
@@ -152,6 +200,22 @@ export const is: {
        * @returns {(c: unknown) => boolean}
        */
       (a: unknown): (c: unknown) => boolean
+      /**
+       * @overload
+       * @param {unknown} a
+       * @param {unknown} b
+       * @param {EqualOptions} [options]
+       * @param {boolean} [options.strict=false]
+       * @param {boolean} [options.arrayOrderStrict=false]
+       * @returns {boolean}
+       */
+      (
+        a: unknown,
+        b: unknown,
+        options?: EqualOptions,
+        strict?: boolean,
+        arrayOrderStrict?: boolean,
+      ): boolean
     }
     equal: {
       /**
@@ -167,6 +231,22 @@ export const is: {
        * @returns {(c: unknown) => boolean}
        */
       (a: unknown): (c: unknown) => boolean
+      /**
+       * @overload
+       * @param {unknown} a
+       * @param {unknown} b
+       * @param {EqualOptions} [options]
+       * @param {boolean} [options.strict=false]
+       * @param {boolean} [options.arrayOrderStrict=false]
+       * @returns {boolean}
+       */
+      (
+        a: unknown,
+        b: unknown,
+        options?: EqualOptions,
+        strict?: boolean,
+        arrayOrderStrict?: boolean,
+      ): boolean
     }
     eq: {
       /**
@@ -182,6 +262,22 @@ export const is: {
        * @returns {(c: unknown) => boolean}
        */
       (a: unknown): (c: unknown) => boolean
+      /**
+       * @overload
+       * @param {unknown} a
+       * @param {unknown} b
+       * @param {EqualOptions} [options]
+       * @param {boolean} [options.strict=false]
+       * @param {boolean} [options.arrayOrderStrict=false]
+       * @returns {boolean}
+       */
+      (
+        a: unknown,
+        b: unknown,
+        options?: EqualOptions,
+        strict?: boolean,
+        arrayOrderStrict?: boolean,
+      ): boolean
     }
   }
   count: import('./lib.js').EnhancedLengthFunction

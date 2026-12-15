@@ -12,6 +12,22 @@ export const isDeepEqual: {
    * @returns {(c: unknown) => boolean}
    */
   (a: unknown): (c: unknown) => boolean
+  /**
+   * @overload
+   * @param {unknown} a
+   * @param {unknown} b
+   * @param {EqualOptions} [options]
+   * @param {boolean} [options.strict=false]
+   * @param {boolean} [options.arrayOrderStrict=false]
+   * @returns {boolean}
+   */
+  (
+    a: unknown,
+    b: unknown,
+    options?: EqualOptions,
+    strict?: boolean,
+    arrayOrderStrict?: boolean,
+  ): boolean
 }
 export const deepEqual: {
   /**
@@ -27,6 +43,22 @@ export const deepEqual: {
    * @returns {(c: unknown) => boolean}
    */
   (a: unknown): (c: unknown) => boolean
+  /**
+   * @overload
+   * @param {unknown} a
+   * @param {unknown} b
+   * @param {EqualOptions} [options]
+   * @param {boolean} [options.strict=false]
+   * @param {boolean} [options.arrayOrderStrict=false]
+   * @returns {boolean}
+   */
+  (
+    a: unknown,
+    b: unknown,
+    options?: EqualOptions,
+    strict?: boolean,
+    arrayOrderStrict?: boolean,
+  ): boolean
 }
 export const deepEq: {
   /**
@@ -42,6 +74,22 @@ export const deepEq: {
    * @returns {(c: unknown) => boolean}
    */
   (a: unknown): (c: unknown) => boolean
+  /**
+   * @overload
+   * @param {unknown} a
+   * @param {unknown} b
+   * @param {EqualOptions} [options]
+   * @param {boolean} [options.strict=false]
+   * @param {boolean} [options.arrayOrderStrict=false]
+   * @returns {boolean}
+   */
+  (
+    a: unknown,
+    b: unknown,
+    options?: EqualOptions,
+    strict?: boolean,
+    arrayOrderStrict?: boolean,
+  ): boolean
 }
 export const isDeepDifferent: {
   /**
