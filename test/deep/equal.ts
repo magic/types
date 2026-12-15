@@ -260,6 +260,51 @@ export default [
     expect: is.function,
     info: 'calling with one argument returns a function (currying)',
   },
+  // ---- array length (regression) ----
+  /*
+   * equal() compared arrays by walking the LEFT side only, and a missing
+   * counterpart went through the curry branch — which returns a predicate, and
+   * a predicate is truthy, so it read as "equal". `[1,2]` equalled `[1]`, and
+   * an empty array equalled everything: with a raw `expect: [...]` in a test
+   * that made any empty result pass.
+   */
+  { fn: is.deep.equal([1, 2], [1]), expect: false, info: 'arrays of different lengths are not equal (longer left)' },
+  { fn: is.deep.equal([1], [1, 2]), expect: false, info: 'arrays of different lengths are not equal (longer right)' },
+  { fn: is.deep.equal([], [1]), expect: false, info: 'an empty array is not equal to a non-empty one' },
+  { fn: is.deep.equal([1], []), expect: false, info: 'a non-empty array is not equal to an empty one' },
+  { fn: is.deep.equal([], []), expect: true, info: 'two empty arrays are equal' },
+  { fn: is.deep.equal([{ a: 1 }], []), expect: false, info: 'an array of objects is not equal to an empty array' },
+  {
+    // the missing tail used to be compared through the curry, which returned a
+    // function — truthy, therefore "equal"
+    fn: is.deep.equal([1, undefined], [1]),
+    expect: false,
+    info: 'an undefined element is not forgiven as a missing one',
+  },
+  {
+    fn: is.deep.equal([1, 2], [1, 2]),
+    expect: true,
+    info: 'equal-length arrays still compare equal',
+  },
+  {
+    fn: is.deep.equal([1, 2, 3], [3, 1, 2]),
+    expect: true,
+    info: 'order stays irrelevant by default (sorted comparison)',
+  },
+  {
+    fn: is.deep.equal([1, 2], [1, 2], { arrayOrderStrict: true }),
+    expect: true,
+    info: 'arrayOrderStrict keeps equal-length arrays equal',
+  },
+  {
+    fn: is.deep.equal([1, 2], [2, 1], { arrayOrderStrict: true }),
+    expect: false,
+    info: 'arrayOrderStrict makes order significant',
+  },
+  // the two-argument call must never curry, whatever the second argument is
+  { fn: is.deep.equal(1, undefined), expect: false, info: 'equal(x, undefined) compares, it does not curry' },
+  { fn: is.deep.equal(undefined, undefined), expect: true, info: 'two undefined values are equal' },
+
   {
     fn: ['test'],
     expect: is.deep.equal(['test']),
