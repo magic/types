@@ -534,6 +534,11 @@ update dependencies
 
 - @magic/types deep.equal no longer mutates inputs
 
-##### 0.1.43 - unreleased
+##### 0.1.43
+
+- hardened deep.equal
+- update dependencies
+
+##### 0.1.44 - unreleased
 
 - ...
