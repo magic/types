@@ -15,7 +15,7 @@ export function equal(a: unknown): (c: unknown) => boolean
  * @overload
  * @param {unknown} a
  * @param {unknown} b
- * @param {EqualOptions} [options]
+ * @param {import('./equal.js').EqualOptions} [options]
  * @param {boolean} [options.strict=false]
  * @param {boolean} [options.arrayOrderStrict=false]
  * @returns {boolean}
@@ -23,7 +23,7 @@ export function equal(a: unknown): (c: unknown) => boolean
 export function equal(
   a: unknown,
   b: unknown,
-  options?: EqualOptions,
+  options?: import('./equal.js').EqualOptions,
   strict?: boolean,
   arrayOrderStrict?: boolean,
 ): boolean

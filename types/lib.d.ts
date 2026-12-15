@@ -18,7 +18,7 @@ export const is: {
      * @overload
      * @param {unknown} a
      * @param {unknown} b
-     * @param {EqualOptions} [options]
+     * @param {import('./equal.js').EqualOptions} [options]
      * @param {boolean} [options.strict=false]
      * @param {boolean} [options.arrayOrderStrict=false]
      * @returns {boolean}
@@ -26,7 +26,7 @@ export const is: {
     (
       a: unknown,
       b: unknown,
-      options?: EqualOptions,
+      options?: import('./deep/equal.js').EqualOptions,
       strict?: boolean,
       arrayOrderStrict?: boolean,
     ): boolean
@@ -49,7 +49,7 @@ export const is: {
      * @overload
      * @param {unknown} a
      * @param {unknown} b
-     * @param {EqualOptions} [options]
+     * @param {import('./equal.js').EqualOptions} [options]
      * @param {boolean} [options.strict=false]
      * @param {boolean} [options.arrayOrderStrict=false]
      * @returns {boolean}
@@ -57,7 +57,7 @@ export const is: {
     (
       a: unknown,
       b: unknown,
-      options?: EqualOptions,
+      options?: import('./deep/equal.js').EqualOptions,
       strict?: boolean,
       arrayOrderStrict?: boolean,
     ): boolean
@@ -80,7 +80,7 @@ export const is: {
      * @overload
      * @param {unknown} a
      * @param {unknown} b
-     * @param {EqualOptions} [options]
+     * @param {import('./equal.js').EqualOptions} [options]
      * @param {boolean} [options.strict=false]
      * @param {boolean} [options.arrayOrderStrict=false]
      * @returns {boolean}
@@ -88,7 +88,7 @@ export const is: {
     (
       a: unknown,
       b: unknown,
-      options?: EqualOptions,
+      options?: import('./deep/equal.js').EqualOptions,
       strict?: boolean,
       arrayOrderStrict?: boolean,
     ): boolean
@@ -202,7 +202,7 @@ export const is: {
        * @overload
        * @param {unknown} a
        * @param {unknown} b
-       * @param {EqualOptions} [options]
+       * @param {import('./equal.js').EqualOptions} [options]
        * @param {boolean} [options.strict=false]
        * @param {boolean} [options.arrayOrderStrict=false]
        * @returns {boolean}
@@ -210,7 +210,7 @@ export const is: {
       (
         a: unknown,
         b: unknown,
-        options?: EqualOptions,
+        options?: import('./deep/equal.js').EqualOptions,
         strict?: boolean,
         arrayOrderStrict?: boolean,
       ): boolean
@@ -233,7 +233,7 @@ export const is: {
        * @overload
        * @param {unknown} a
        * @param {unknown} b
-       * @param {EqualOptions} [options]
+       * @param {import('./equal.js').EqualOptions} [options]
        * @param {boolean} [options.strict=false]
        * @param {boolean} [options.arrayOrderStrict=false]
        * @returns {boolean}
@@ -241,7 +241,7 @@ export const is: {
       (
         a: unknown,
         b: unknown,
-        options?: EqualOptions,
+        options?: import('./deep/equal.js').EqualOptions,
         strict?: boolean,
         arrayOrderStrict?: boolean,
       ): boolean
@@ -264,7 +264,7 @@ export const is: {
        * @overload
        * @param {unknown} a
        * @param {unknown} b
-       * @param {EqualOptions} [options]
+       * @param {import('./equal.js').EqualOptions} [options]
        * @param {boolean} [options.strict=false]
        * @param {boolean} [options.arrayOrderStrict=false]
        * @returns {boolean}
@@ -272,7 +272,7 @@ export const is: {
       (
         a: unknown,
         b: unknown,
-        options?: EqualOptions,
+        options?: import('./deep/equal.js').EqualOptions,
         strict?: boolean,
         arrayOrderStrict?: boolean,
       ): boolean
