@@ -1,4 +1,5 @@
 import { Test } from '@magic/test'
+
 import is, { isEvery } from '../../src/index.js'
 
 export default [

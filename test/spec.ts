@@ -1,6 +1,6 @@
-import * as is from '../src/index.js'
-
 import { version } from '@magic/test'
+
+import * as is from '../src/index.js'
 
 const lengths = {
   eq: 'fn',

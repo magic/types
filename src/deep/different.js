@@ -1,5 +1,4 @@
 import { isUndefined } from '../fns.js'
-
 import equal from './equal.js'
 
 /**

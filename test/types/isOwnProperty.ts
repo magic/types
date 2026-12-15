@@ -1,4 +1,5 @@
 import { Test } from '@magic/test'
+
 import { isOwnProp, isOwnProperty } from '../../src/fns.js'
 
 export default [

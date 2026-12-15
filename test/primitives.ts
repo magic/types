@@ -1,4 +1,5 @@
 import { TestObject } from '@magic/test'
+
 import is from '../src/index.js'
 
 const fns = {

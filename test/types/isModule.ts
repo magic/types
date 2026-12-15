@@ -1,4 +1,5 @@
 import { Test } from '@magic/test'
+
 import { isModule } from '../../src/fns.js'
 
 export default [

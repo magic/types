@@ -1,5 +1,5 @@
-import * as fns from './fns.js'
 import * as deep from './deep/index.js'
+import * as fns from './fns.js'
 
 // count, length, len and ln are functions that return the length,
 // but they also have comparison methods attached as properties.

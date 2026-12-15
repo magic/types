@@ -1,4 +1,5 @@
 import { Test } from '@magic/test'
+
 import is, { isSymbol } from '../../src/index.js'
 
 export default [

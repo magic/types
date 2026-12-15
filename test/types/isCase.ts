@@ -1,4 +1,5 @@
 import { Test } from '@magic/test'
+
 import is, { isCase, isLowerCase, isUpperCase } from '../../src/index.js'
 
 const up = 'UPPERCASE'

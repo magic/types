@@ -1,5 +1,5 @@
-import { equal } from './equal.js'
 import { different } from './different.js'
+import { equal } from './equal.js'
 
 export const isDeepEqual = equal
 export const deepEqual = equal
