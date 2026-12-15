@@ -90,24 +90,20 @@ export default [
     info: 'objects are equal even if keys are in different order',
   },
   {
-    // @ts-expect-error - intentional: testing options argument
     fn: is.deep.equal({ a: 1, b: 2, c: 3 }, { c: 3, b: 2, a: 1 }, { strict: true }),
     expect: false,
     info: 'objects are NOT equal if keys are in different order and options.strict is true',
   },
   {
-    // @ts-expect-error - intentional: testing options argument
     fn: is.deep.equal([1, 2, 3], [3, 2, 1], { arrayOrderStrict: false }),
     info: 'Arrays with the same values are equal even if order is different',
   },
   {
-    // @ts-expect-error - intentional: testing options argument
     fn: is.deep.equal([1, 2, 3], [3, 2, 1], { arrayOrderStrict: true }),
     expect: false,
     info: 'Arrays with the same values are different if order is different and options.arrayOrderStrict is true',
   },
   {
-    // @ts-expect-error - intentional: testing options argument
     fn: is.deep.equal([1, 2, 3], [3, 2, 1], { strict: true }),
     expect: false,
     info: 'Arrays with the same values are different if order is different and options.strict is true',
@@ -129,13 +125,11 @@ export default [
     info: 'objects with different values are not equal',
   },
   {
-    // @ts-expect-error - intentional: testing options argument
     fn: is.deep.equal([1, 2, 3], [3, 2, 1], { arrayOrderStrict: false }),
     expect: true,
     info: 'Arrays with different value order but same values are equal if options.arrayOrderStrict is false',
   },
   {
-    // @ts-expect-error - intentional: testing options argument
     fn: is.deep.equal([1, 2, 3], [3, 2, 1], { strict: true }),
     expect: false,
     info: 'Arrays with different value order but same values are equal',
@@ -152,10 +146,10 @@ export default [
   },
   {
     fn: is.deep.equal(
-      function (a, b) {
+      function (a: number, b: number) {
         return a + b
       },
-      function (a, b) {
+      function (a: number, b: number) {
         return a + b
       },
     ),
@@ -164,12 +158,12 @@ export default [
   {
     fn: is.deep.equal(
       {
-        t: function (a, b) {
+        t: function (a: number, b: number) {
           return a + b
         },
       },
       {
-        t: function (a, b) {
+        t: function (a: number, b: number) {
           return a + b
         },
       },
