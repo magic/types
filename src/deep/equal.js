@@ -12,15 +12,16 @@ import {
 } from '../fns.js'
 
 /**
+ * @typedef {object} EqualOptions
+ * @property {boolean} [strict] compare array elements in place
+ * @property {boolean} [arrayOrderStrict] element order is significant
+ */
+
+/**
  * @overload
  * @param {unknown} a
  * @param {unknown} b
  * @returns {boolean}
- */
-/**
- * @typedef {object} EqualOptions
- * @property {boolean} [strict] compare array elements in place
- * @property {boolean} [arrayOrderStrict] element order is significant
  */
 
 /**
@@ -32,7 +33,7 @@ import {
  * @overload
  * @param {unknown} a
  * @param {unknown} b
- * @param {EqualOptions} [options]
+ * @param {import('./equal.js').EqualOptions} [options]
  * @param {boolean} [options.strict=false]
  * @param {boolean} [options.arrayOrderStrict=false]
  * @returns {boolean}
@@ -61,7 +62,7 @@ export const equal = (a, ...rest) => {
  *
  * @param {unknown} a
  * @param {unknown} b
- * @param {EqualOptions} [options]
+ * @param {import('./equal.js').EqualOptions} [options]
  * @returns {boolean}
  */
 const eq = (a, b, options = {}) => {
