@@ -419,7 +419,7 @@ export const isUndefinedOrNull = e => isNull(e) || !isDefined(e)
  * @param {unknown} e
  * @returns {e is Buffer}
  */
-export const isBuffer = e => Buffer && Buffer?.isBuffer(e)
+export const isBuffer = e => typeof Buffer !== 'undefined' && Buffer?.isBuffer(e)
 
 /**
  * Check if a value is an ArrayBuffer view — a Buffer, any TypedArray
