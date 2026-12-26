@@ -1,4 +1,4 @@
-import { Test } from '@magic/test'
+import type { Test } from '@magic/test'
 
 import is, { isWeakMap } from '../../src/index.js'
 

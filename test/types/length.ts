@@ -1,4 +1,4 @@
-import { TestObject } from '@magic/test'
+import type { TestObject } from '@magic/test'
 
 import is, {
   isLengthEqual,

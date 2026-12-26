@@ -1,4 +1,4 @@
-import { Test } from '@magic/test'
+import type { Test } from '@magic/test'
 // Tests for untested functions in fns.js
 // These are the functions most likely causing the 98.57% coverage gap
 

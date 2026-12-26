@@ -1,4 +1,4 @@
-import { Test } from '@magic/test'
+import type { Test } from '@magic/test'
 
 import is, { isIp, isIPv4, isIPv6 } from '../../src/index.js'
 
