@@ -539,6 +539,11 @@ update dependencies
 - hardened deep.equal
 - update dependencies
 
-##### 0.1.44 - unreleased
+##### 0.1.44
+
+- add isArrayBufferView functions and use in deep.equal
+- update dependencies
+
+##### 0.1.45 - unreleased
 
 - ...
