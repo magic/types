@@ -22,6 +22,14 @@ import is from '@magic/types'
 
 is.array([]) // true`),
 
+  h3({ id: 'import-deep' }, ' import deep'),
+  Pre(`
+import { deep } from '@magic/types'
+
+deep.isDeepEqual([1, 2, 3], [1, 2, 3]) // true
+deep.isDeepDifferent([1, 2, 3], [1, 2, 3]) // false
+// short names live on the is.deep namespace: is.deep.isEqual, is.deep.eq`),
+
   h3({ id: 'functions' }, 'functions'),
   p('@magic/types exports an object of functions to typecheck.'),
 
@@ -41,7 +49,7 @@ not(ele, ...types)
 
 not('astring', 'string', 'object') // false
 not(42, 'string', 'object') // true`),
-  p({ class: 'alias' }, 'alias is.neq, isNeq, isNot'),
+  p({ class: 'alias' }, 'alias is.neq, is.isNeq, isNot'),
   p('not (and is.not) is also a namespace with negated versions of every check:'),
   Pre(`
 is.not.array([]) // false
@@ -179,11 +187,11 @@ isHexAlphaColor8('#33333333') // true`),
 
   h3({ id: 'functions-error' }, 'isError'),
   Pre("isError(new Error('')) // true"),
-  p({ class: 'alias' }, 'alias isErr, is.error, is.err'),
+  p({ class: 'alias' }, 'alias is.error, is.err'),
 
   h3({ id: 'functions-iterable' }, 'isIterable'),
   Pre('isIterable([]) // true'),
-  p({ class: 'alias' }, 'alias is.iterable'),
+  p({ class: 'alias' }, 'alias is.iterable, is.iter, isIter'),
 
   h3({ id: 'functions-email' }, 'isEmail'),
   Pre("isEmail('a@b.c') // true"),
@@ -202,7 +210,18 @@ isHexAlphaColor8('#33333333') // true`),
 
   h3({ id: 'functions-buffer' }, 'isBuffer'),
   Pre("isBuffer(Buffer.from('test')) // true"),
-  p({ class: 'alias' }, 'alias isBuff, is.buffer, is.buff'),
+  p({ class: 'alias' }, 'alias is.buffer, is.buff'),
+
+  h3({ id: 'functions-isarraybufferview' }, 'isArrayBufferView'),
+  p(
+    'test if a value is an ArrayBuffer view: a Buffer, any TypedArray or DataView. works in every environment, unlike isBuffer.',
+  ),
+  Pre(`
+isArrayBufferView(Buffer.from('test')) // true
+isArrayBufferView(new Uint8Array([1, 2, 3])) // true
+isArrayBufferView(new ArrayBuffer(8)) // false - a plain ArrayBuffer is not a view
+`),
+  p({ class: 'alias' }, 'alias is.isArrayBufferView, is.bufView, is.arrBuffView'),
 
   h3({ id: 'functions-promise' }, 'isPromise'),
   Pre('isPromise(new Promise(r => r())) // true'),
@@ -221,12 +240,12 @@ isHexAlphaColor8('#33333333') // true`),
 
   h3({ id: 'functions-eq' }, 'isEq'),
   Pre("is.eq('abc', 'def') // true"),
-  p({ class: 'alias' }, 'alias is.is'),
+  p({ class: 'alias' }, 'alias is.equal'),
   p('is.eq compares lengths, see the "length" section'),
 
-  h3({ id: 'functions-not' }, 'isNot'),
+  h3({ id: 'functions-isnot' }, 'isNot'),
   Pre("isNot(42, 'string') // true"),
-  p({ class: 'alias' }, 'alias is.neq, isNeq, is.not'),
+  p({ class: 'alias' }, 'alias is.neq, is.isNeq, is.not'),
 
   h3({ id: 'functions-deepequal' }, 'isDeepEqual'),
   Pre('deep.isDeepEqual([1, 2, 3], [1, 2, 3]) // true'),
@@ -278,6 +297,10 @@ isNone([1, 2, 3], 'string') // true
 isNone([1, 2, 3], is.number) // false
   `),
   p({ class: 'alias' }, 'alias is.none'),
+
+  h3({ id: 'functions-isinstanceof' }, 'isInstanceOf'),
+  Pre('isInstanceOf(new Date(), Date) // true'),
+  p({ class: 'alias' }, 'alias is.instance, is.instanceof, is.instanceOf'),
 
   h3({ id: 'functions-iscase' }, 'isCase'),
   Pre(`

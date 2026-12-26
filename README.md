@@ -39,14 +39,17 @@ deep.isDeepEqual([1, 2, 3], [1, 2, 3]) // true
 // also: deep.deepEqual, deep.deepEq, is.isDeepEqual
 deep.isDeepDifferent([1, 2, 3], [1, 2, 3]) // false
 // also: deep.deepDifferent, deep.deepDiff, is.isDeepDifferent
-deep.isEqual([1, 2, 3], [1, 2, 3]) // true
-// also: is.deep.isEqual, is.deep.equal, is.deep.eq
+
+// short names live on the is.deep namespace:
+is.deep.isEqual([1, 2, 3], [1, 2, 3]) // true
+// also: is.deep.equal, is.deep.eq
+is.deep.isDifferent([1, 2, 3], [1, 2, 3]) // false
+// also: is.deep.different, is.deep.diff
 ```
 
 ##### functions
 
 ```javascript
-
 // comparisons
 
 // test a value for multiple types
@@ -55,7 +58,7 @@ is.is(ele, ...types)
 
 // test if a value is not of a type
 not(ele, ...types)
-// alias is.neq, isNeq, isNot
+// alias is.neq, is.isNeq, isNot
 
 // not (and is.not) is also a namespace with negated versions of every check:
 is.not.array([]) // false
@@ -66,7 +69,6 @@ is.not.ip.v4('192.168.1.1') // false
 
 isSameType('string', 'string')
 // alias isSame, is.same, is.sameType
-
 
 // type comparisons:
 
@@ -88,7 +90,7 @@ isFunction(() => {}) // true
 isAsyncFunction(async () => {}) // true
 // alias isAsyncFunc, isAsyncFn, is.asyncFunction, is.asyncFunc, is.asyncFn
 
-isGeneratorFunction(* () => {}) // true
+isGeneratorFunction(function* () {}) // true
 // alias isGeneratorFunc, isGeneratorFn, isGenerator, is.generatorFunction, is.generatorFunc, is.generatorFn, generator, generatorFn, generatorFunc, generatorFunction
 
 isNumber(1) // true
@@ -117,10 +119,10 @@ isRGBObject({ r: 1, g: 1, b: 1 }) // true
 // alias isRGB, is.rgbObject, is.rgb
 
 isRGBValue({ r: 1, g: 1, b: 1 }) // true
-// alias isRGBObject, is.rgbValue
+// isRGBValue is an alias of isRGBObject, both exported at top level
 
 isRGBAValue({ r: 1, g: 1, b: 1, a: 1 }) // true
-// alias isRGBAObject, is.rgbaValue
+// isRGBAValue is an alias of isRGBAObject, both exported at top level
 
 isHexColor('#333') // true
 // alias isHex, is.hex, is.hexColor
@@ -157,17 +159,13 @@ isEmpty('') // true
 // alias is.empty
 
 isError(new Error('')) // true
-// alias isErr, is.error, is.err
+// alias is.error, is.err
 
 isIterable([]) // true
 // alias is.iterable, is.iter, isIter
 
 isEmail('a@b.c') // true
 // alias isMail, is.email, is.mail
-
-isIP('192.168.1.1') // true
-isIP('::1') // true
-// alias ip, is.ip, isIp, isIP
 
 isIp('192.168.1.1') // true
 isIp('::1') // true
@@ -183,16 +181,16 @@ isIPv6('::1') // true
 // aliases ipV6, is.ipV6, is.ipv6, is.v6
 
 isMap(new Map()) // true
-// alias is.map, is.map, map
+// alias is.map, map
 
 isSet(new Set()) // true
-// alias is.set, is.set, set
+// alias is.set, set
 
 isWeakMap(new WeakMap()) // true
-// alias is.weakMap, is.weakMap, weakMap
+// alias is.weakMap, weakMap
 
 isWeakSet(new WeakSet()) // true
-// alias is.weakSet, is.weakSet, weakSet
+// alias is.weakSet, weakSet
 
 isNull(null) // true
 // alias isNil, is.nil, is.null
@@ -201,7 +199,13 @@ isUndefinedOrNull(undefined || null) // true
 // alias is.undefinedOrNull, is.undefinedOrNil, is.undefOrNull, is.undefOrNil
 
 isBuffer(Buffer.from('test')) // true
-// alias isBuff, is.buffer, is.buff
+// alias is.buffer, is.buff
+
+// works in every environment (no Node Buffer global needed), unlike isBuffer:
+isArrayBufferView(Buffer.from('test')) // true
+isArrayBufferView(new Uint8Array([1, 2, 3])) // true
+isArrayBufferView(new ArrayBuffer(8)) // false - a plain ArrayBuffer is not a view
+// alias is.isArrayBufferView, is.bufView, is.arrBuffView
 
 isPromise(new Promise(r => r())) // true
 // alias is.promise, isThenable, isThen, is.thenable, is.then
@@ -222,11 +226,11 @@ is.test(42, ['string', 'object']) // false
 // alias is.types
 
 is.eq('abc', 'def') // true
-// alias is.eq
+// alias is.equal
 // is.eq compares lengths, see "length" section below
 
-isNot = isNeq = is.not(42, 'string') // true
-// alias is.neq
+isNot(42, 'string') // true
+// alias is.neq, is.isNeq
 
 deep.isDeepEqual([1, 2, 3], [1, 2, 3]) // true
 // alias is.deep.eq, is.deep.equal
@@ -235,14 +239,14 @@ deep.isDeepDifferent([1, 2, 3], [1, 2, 3]) // false
 // alias is.deep.diff, is.deep.different
 // also deep.deepDifferent, deep.deepDiff, is.isDeepDifferent
 
-deep.isDifferent([1, 2, 3], [1, 2, 3]) // false
-// alias is.deep.isDifferent, is.deep.different, is.deep.diff
+is.deep.isDifferent([1, 2, 3], [1, 2, 3]) // false
+// also: is.deep.different, is.deep.diff
 
 deep.isDeepEqual([1, 2, 3], [3, 2, 1]) // true
 deep.isDeepEqual([1, 2, 3], [3, 2, 1], { strict: true }) // false
 
-deep.isDeepEqual({a: 1, b: 2, c: 3 }, { c: 3, b: 2, a: 1 }) // true
-deep.isDeepEqual({a: 1, b: 2, c: 3 }, { c: 3, b: 2, a: 1 }, { strict: true }) // false
+deep.isDeepEqual({ a: 1, b: 2, c: 3 }, { c: 3, b: 2, a: 1 }) // true
+deep.isDeepEqual({ a: 1, b: 2, c: 3 }, { c: 3, b: 2, a: 1 }, { strict: true }) // false
 
 isEvery([1, 2, 3], 'number') // true
 isEvery([1, 2, 3], is.number) // true
@@ -542,6 +546,8 @@ update dependencies
 ##### 0.1.44
 
 - add isArrayBufferView functions and use in deep.equal
+- simplify isBuffer implementation
+- update docs
 - update dependencies
 
 ##### 0.1.45 - unreleased
