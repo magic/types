@@ -108,6 +108,10 @@ export const is = /** @type {const} */ {
   buffer: fns.isBuffer,
   buff: fns.isBuffer,
 
+  isArrayBufferView: fns.isArrayBufferView,
+  bufView: fns.isArrayBufferView,
+  arrBuffView: fns.isArrayBufferView,
+
   isPromise: fns.isPromise,
   promise: fns.isPromise,
   isThenable: fns.isPromise,

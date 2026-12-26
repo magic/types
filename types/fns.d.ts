@@ -134,6 +134,10 @@ export function isEmail(e: unknown): e is string
 export function isNull(e: unknown): e is null
 export function isUndefinedOrNull(e: unknown): e is null | undefined
 export function isBuffer(e: unknown): e is Buffer
+export function isArrayBufferView(e: unknown): e is {
+  length: number
+  [index: number]: number
+}
 export function isPromise(e: unknown): e is Promise<unknown>
 /**
  * Alias for isPromise

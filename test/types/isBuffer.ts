@@ -23,6 +23,16 @@ export default [
     info: 'is.buff should handle Buffer.from("string")',
     expect: true,
   },
+  {
+    fn: () => is.buff(new Uint8Array([1, 2])),
+    info: 'isBuffer is strict: a Uint8Array is NOT a Buffer (use isArrayBufferView for views)',
+    expect: false,
+  },
+  {
+    fn: () => is.buff(new ArrayBuffer(8)),
+    info: 'isBuffer is strict: a plain ArrayBuffer is NOT a Buffer',
+    expect: false,
+  },
   { fn: () => is.buff('string'), info: 'isBuffer should return false for strings', expect: false },
   { fn: () => is.buff([]), info: 'isBuffer should return false for empty arrays', expect: false },
   { fn: () => is.buff(0), info: 'isBuffer should return false for numbers', expect: false },

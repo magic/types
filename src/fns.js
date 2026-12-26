@@ -1,4 +1,5 @@
 /// <reference types="node" />
+
 /**
  * Check if a value is an Array
  * @type {<P extends readonly ((e: unknown) => e is unknown)[]>(e: unknown, ...predicates: P) => e is P extends readonly [] ? unknown[] : (P[number] extends (e: unknown) => e is infer U ? U : never)[]}
@@ -212,7 +213,7 @@ export const isFalsy = e => !e || isEmpty(e)
 
 /**
  * Get the length/size of a value
- * - Arrays, strings, buffers → `.length`
+ * - Arrays, strings, ArrayBuffer views (buffers / typed arrays) → `.length`
  * - Numbers → numeric value
  * - Maps, Sets → `.size`
  * - RegExp → pattern length
@@ -221,7 +222,7 @@ export const isFalsy = e => !e || isEmpty(e)
  * @returns {number} - length/size or -1 if unknown
  */
 export const getLength = arg => {
-  if (isArray(arg) || isString(arg) || isBuffer(arg)) {
+  if (isArray(arg) || isString(arg) || isArrayBufferView(arg)) {
     return arg.length
   }
   if (isNumber(arg)) {
@@ -410,11 +411,37 @@ export const isNull = e => e === null
 export const isUndefinedOrNull = e => isNull(e) || !isDefined(e)
 
 /**
- * Check if a value is a Node.js Buffer
+ * Check if a value is a Node.js Buffer. Outside Node (where the `Buffer` global
+ * does not exist) this is always `false` — there is no Buffer to be — guarded
+ * so it never throws a ReferenceError in browsers. For the broader
+ * "binary data comparable byte-wise" check (Buffer, any TypedArray, DataView)
+ * use {@link isArrayBufferView}, which works in every environment.
  * @param {unknown} e
  * @returns {e is Buffer}
  */
-export const isBuffer = e => Buffer.isBuffer(e)
+export const isBuffer = e =>
+  typeof Buffer !== 'undefined' && typeof Buffer.isBuffer === 'function'
+    ? Buffer.isBuffer(e)
+    : false
+
+/**
+ * Check if a value is an ArrayBuffer view — a Buffer, any TypedArray
+ * (Uint8Array, Int8Array, Float64Array, …) or a DataView. Unlike `isBuffer`
+ * this needs no Node global, so it works in browsers too; it is the predicate
+ * for "binary data to compare byte-wise" (used by deep/equal and getLength).
+ *
+ * Note: a plain `ArrayBuffer` (the raw storage, not a view onto it) is NOT an
+ * ArrayBuffer view — hence the name.
+ *
+ * The predicate narrows to the length-bearing, element-accessible shape
+ * callers actually use (getLength reads `.length`, deep/equal indexes into it).
+ * A `DataView` also passes `ArrayBuffer.isView` at runtime but has no
+ * `.length`; it is the one value this predicate over-reports, and it is
+ * pathological for both.
+ * @param {unknown} e
+ * @returns {e is { length: number; [index: number]: number }}
+ */
+export const isArrayBufferView = e => ArrayBuffer.isView(e)
 
 /**
  * Check if a value is a Promise

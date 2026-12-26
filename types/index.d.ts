@@ -309,6 +309,18 @@ export const is: {
   isBuffer: (e: unknown) => e is Buffer
   buffer: (e: unknown) => e is Buffer
   buff: (e: unknown) => e is Buffer
+  isArrayBufferView: (e: unknown) => e is {
+    length: number
+    [index: number]: number
+  }
+  bufView: (e: unknown) => e is {
+    length: number
+    [index: number]: number
+  }
+  arrBuffView: (e: unknown) => e is {
+    length: number
+    [index: number]: number
+  }
   isPromise: (e: unknown) => e is Promise<unknown>
   promise: (e: unknown) => e is Promise<unknown>
   isThenable: (e: unknown) => e is Promise<unknown>
