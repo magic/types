@@ -417,6 +417,21 @@ export default [
     info: 'single character buffers with different content are not equal',
   },
   {
+    fn: is.deep.equal(new Uint8Array([1, 2]), new Uint8Array([1, 2])),
+    expect: true,
+    info: 'typed arrays with identical content are equal',
+  },
+  {
+    fn: is.deep.equal(new Uint8Array([1, 2]), new Uint8Array([1, 3])),
+    expect: false,
+    info: 'typed arrays with different content are not equal (content-sensitive, not a typeof fall-through)',
+  },
+  {
+    fn: is.deep.equal(new Uint8Array([1, 2]), new Uint8Array([1, 2, 3])),
+    expect: false,
+    info: 'typed arrays with different lengths are not equal',
+  },
+  {
     fn: is.deep.equal([1, 2], { 0: 1, 1: 2, length: 2 }),
     expect: false,
     info: 'array vs object with numeric properties are not equal',

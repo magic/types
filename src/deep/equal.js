@@ -2,7 +2,7 @@
 
 import {
   isArray,
-  isBuffer,
+  isArrayBufferView,
   isDate,
   isFunction,
   isNull,
@@ -101,8 +101,10 @@ const eq = (a, b, options = {}) => {
     return a.toString() === b.toString()
   }
 
-  // buffers
-  if (isBuffer(a) && isBuffer(b)) {
+  // binary data (Buffer, any TypedArray, DataView) — compare byte/element-wise.
+  // isArrayBufferView (not isBuffer) so this is content-sensitive for ALL binary
+  // types in EVERY environment, including browsers (no Node Buffer global).
+  if (isArrayBufferView(a) && isArrayBufferView(b)) {
     if (a.length !== b.length) {
       return false
     }
