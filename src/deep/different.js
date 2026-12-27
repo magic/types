@@ -17,7 +17,7 @@ import equal from './equal.js'
  * @param {unknown} [b]
  * @returns {boolean | ((c: unknown) => boolean)}
  */
-export const different = (a, b) => {
+export function different(a, b) {
   if (isUndefined(b)) {
     if (isUndefined(a)) {
       return false

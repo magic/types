@@ -38,7 +38,7 @@ import {
  * @param {boolean} [options.arrayOrderStrict=false]
  * @returns {boolean}
  */
-export const equal = (a, ...rest) => {
+export function equal(a, ...rest) {
   const [b, options = {}] = rest
 
   // curry — only when no second argument was passed at all. Testing the VALUE
