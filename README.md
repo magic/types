@@ -550,6 +550,11 @@ update dependencies
 - update docs
 - update dependencies
 
-##### 0.1.45 - unreleased
+##### 0.1.45
+
+- fix function type signatures for typescript 7
+- update dependencies
+
+##### 0.1.46 - unreleased
 
 - ...
