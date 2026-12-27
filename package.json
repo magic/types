@@ -65,7 +65,7 @@
     "@magic/lint": "0.0.11",
     "@magic/test": "0.3.73",
     "@types/node": "26.6.12",
-    "typescript": "npm:@typescript/typescript6"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=18"
