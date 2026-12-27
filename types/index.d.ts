@@ -1,351 +1,93 @@
-/// <reference types="node" />
 export * from './fns.js'
 export * as deep from './deep/index.js'
-export const is: {
-  isDeepEqual: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @param {import('./equal.js').EqualOptions} [options]
-     * @param {boolean} [options.strict=false]
-     * @param {boolean} [options.arrayOrderStrict=false]
-     * @returns {boolean}
-     */
-    (
-      a: unknown,
-      b: unknown,
-      options?: import('./deep/equal.js').EqualOptions,
-      strict?: boolean,
-      arrayOrderStrict?: boolean,
-    ): boolean
-  }
-  deepEqual: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @param {import('./equal.js').EqualOptions} [options]
-     * @param {boolean} [options.strict=false]
-     * @param {boolean} [options.arrayOrderStrict=false]
-     * @returns {boolean}
-     */
-    (
-      a: unknown,
-      b: unknown,
-      options?: import('./deep/equal.js').EqualOptions,
-      strict?: boolean,
-      arrayOrderStrict?: boolean,
-    ): boolean
-  }
-  deepEq: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @param {import('./equal.js').EqualOptions} [options]
-     * @param {boolean} [options.strict=false]
-     * @param {boolean} [options.arrayOrderStrict=false]
-     * @returns {boolean}
-     */
-    (
-      a: unknown,
-      b: unknown,
-      options?: import('./deep/equal.js').EqualOptions,
-      strict?: boolean,
-      arrayOrderStrict?: boolean,
-    ): boolean
-  }
-  isDeepDifferent: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  deepDifferent: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  deepDiff: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
+export declare const is: {
+  isDeepEqual: typeof import('./deep/equal.js').equal
+  deepEqual: typeof import('./deep/equal.js').equal
+  deepEq: typeof import('./deep/equal.js').equal
+  isDeepDifferent: typeof import('./deep/different.js').different
+  deepDifferent: typeof import('./deep/different.js').different
+  deepDiff: typeof import('./deep/different.js').different
   deep: {
-    isDifferent: {
-      /**
-       * @overload
-       * @param {unknown} a
-       * @param {unknown} b
-       * @returns {boolean}
-       */
-      (a: unknown, b: unknown): boolean
-      /**
-       * @overload
-       * @param {unknown} a
-       * @returns {(c: unknown) => boolean}
-       */
-      (a: unknown): (c: unknown) => boolean
-    }
-    different: {
-      /**
-       * @overload
-       * @param {unknown} a
-       * @param {unknown} b
-       * @returns {boolean}
-       */
-      (a: unknown, b: unknown): boolean
-      /**
-       * @overload
-       * @param {unknown} a
-       * @returns {(c: unknown) => boolean}
-       */
-      (a: unknown): (c: unknown) => boolean
-    }
-    diff: {
-      /**
-       * @overload
-       * @param {unknown} a
-       * @param {unknown} b
-       * @returns {boolean}
-       */
-      (a: unknown, b: unknown): boolean
-      /**
-       * @overload
-       * @param {unknown} a
-       * @returns {(c: unknown) => boolean}
-       */
-      (a: unknown): (c: unknown) => boolean
-    }
-    isEqual: {
-      /**
-       * @overload
-       * @param {unknown} a
-       * @param {unknown} b
-       * @returns {boolean}
-       */
-      (a: unknown, b: unknown): boolean
-      /**
-       * @overload
-       * @param {unknown} a
-       * @returns {(c: unknown) => boolean}
-       */
-      (a: unknown): (c: unknown) => boolean
-      /**
-       * @overload
-       * @param {unknown} a
-       * @param {unknown} b
-       * @param {import('./equal.js').EqualOptions} [options]
-       * @param {boolean} [options.strict=false]
-       * @param {boolean} [options.arrayOrderStrict=false]
-       * @returns {boolean}
-       */
-      (
-        a: unknown,
-        b: unknown,
-        options?: import('./deep/equal.js').EqualOptions,
-        strict?: boolean,
-        arrayOrderStrict?: boolean,
-      ): boolean
-    }
-    equal: {
-      /**
-       * @overload
-       * @param {unknown} a
-       * @param {unknown} b
-       * @returns {boolean}
-       */
-      (a: unknown, b: unknown): boolean
-      /**
-       * @overload
-       * @param {unknown} a
-       * @returns {(c: unknown) => boolean}
-       */
-      (a: unknown): (c: unknown) => boolean
-      /**
-       * @overload
-       * @param {unknown} a
-       * @param {unknown} b
-       * @param {import('./equal.js').EqualOptions} [options]
-       * @param {boolean} [options.strict=false]
-       * @param {boolean} [options.arrayOrderStrict=false]
-       * @returns {boolean}
-       */
-      (
-        a: unknown,
-        b: unknown,
-        options?: import('./deep/equal.js').EqualOptions,
-        strict?: boolean,
-        arrayOrderStrict?: boolean,
-      ): boolean
-    }
-    eq: {
-      /**
-       * @overload
-       * @param {unknown} a
-       * @param {unknown} b
-       * @returns {boolean}
-       */
-      (a: unknown, b: unknown): boolean
-      /**
-       * @overload
-       * @param {unknown} a
-       * @returns {(c: unknown) => boolean}
-       */
-      (a: unknown): (c: unknown) => boolean
-      /**
-       * @overload
-       * @param {unknown} a
-       * @param {unknown} b
-       * @param {import('./equal.js').EqualOptions} [options]
-       * @param {boolean} [options.strict=false]
-       * @param {boolean} [options.arrayOrderStrict=false]
-       * @returns {boolean}
-       */
-      (
-        a: unknown,
-        b: unknown,
-        options?: import('./deep/equal.js').EqualOptions,
-        strict?: boolean,
-        arrayOrderStrict?: boolean,
-      ): boolean
-    }
+    isDifferent: typeof import('./deep/different.js').different
+    different: typeof import('./deep/different.js').different
+    diff: typeof import('./deep/different.js').different
+    isEqual: typeof import('./deep/equal.js').equal
+    equal: typeof import('./deep/equal.js').equal
+    eq: typeof import('./deep/equal.js').equal
   }
+  eq: typeof import('./fns.js').isLengthEqual
+  equal: typeof import('./fns.js').isLengthEqual
+  gt: typeof import('./fns.js').isLengthGreater
+  bigger: typeof import('./fns.js').isLengthGreater
+  biggerequal: typeof import('./fns.js').isLengthGreaterOrEqual
+  greater: typeof import('./fns.js').isLengthGreater
+  greaterequal: typeof import('./fns.js').isLengthGreaterOrEqual
+  gte: typeof import('./fns.js').isLengthGreaterOrEqual
+  gteq: typeof import('./fns.js').isLengthGreaterOrEqual
+  lower: typeof import('./fns.js').isLengthSmaller
+  smaller: typeof import('./fns.js').isLengthSmaller
+  lt: typeof import('./fns.js').isLengthSmaller
+  lowerequal: typeof import('./fns.js').isLengthSmallerOrEqual
+  smallerequal: typeof import('./fns.js').isLengthSmallerOrEqual
+  lte: typeof import('./fns.js').isLengthSmallerOrEqual
+  lteq: typeof import('./fns.js').isLengthSmallerOrEqual
   count: import('./lib.js').EnhancedLengthFunction
   length: import('./lib.js').EnhancedLengthFunction
   len: import('./lib.js').EnhancedLengthFunction
   ln: import('./lib.js').EnhancedLengthFunction
-  isError: (e: unknown) => e is Error
-  error: (e: unknown) => e is Error
-  err: (e: unknown) => e is Error
-  isIterable: (e: unknown) => e is Iterable<unknown>
-  isIter: (e: unknown) => e is Iterable<unknown>
-  iterable: (e: unknown) => e is Iterable<unknown>
-  iter: (e: unknown) => e is Iterable<unknown>
-  isEmail: (e: unknown) => e is string
-  isMail: (e: unknown) => e is string
-  email: (e: unknown) => e is string
-  mail: (e: unknown) => e is string
-  isNull: (e: unknown) => e is null
-  isNil: (e: unknown) => e is null
-  null: (e: unknown) => e is null
-  nil: (e: unknown) => e is null
-  sym: (a: unknown) => a is Symbol
-  symbol: (a: unknown) => a is Symbol
-  isUndefinedOrNull: (e: unknown) => e is null | undefined
-  undefinedOrNull: (e: unknown) => e is null | undefined
-  undefinedOrNil: (e: unknown) => e is null | undefined
-  undefOrNull: (e: unknown) => e is null | undefined
-  undefOrNil: (e: unknown) => e is null | undefined
-  isBuffer: (e: unknown) => e is Buffer
-  buffer: (e: unknown) => e is Buffer
-  buff: (e: unknown) => e is Buffer
-  isArrayBufferView: (e: unknown) => e is {
-    length: number
-    [index: number]: number
-  }
-  bufView: (e: unknown) => e is {
-    length: number
-    [index: number]: number
-  }
-  arrBuffView: (e: unknown) => e is {
-    length: number
-    [index: number]: number
-  }
-  isPromise: (e: unknown) => e is Promise<unknown>
-  promise: (e: unknown) => e is Promise<unknown>
-  isThenable: (e: unknown) => e is Promise<unknown>
-  isThen: (e: unknown) => e is Promise<unknown>
-  thenable: (e: unknown) => e is Promise<unknown>
-  then: (e: unknown) => e is Promise<unknown>
-  isArguments: (e: unknown) => e is IArguments
-  isArgs: (e: unknown) => e is IArguments
-  arguments: (e: unknown) => e is IArguments
-  args: (e: unknown) => e is IArguments
-  isUUID: (e: unknown) => boolean
-  uuid: (e: unknown) => boolean
-  isType: (e: unknown, ...types: string[]) => boolean
-  testType: (e: unknown, ...types: string[]) => boolean
-  type: (e: unknown, ...types: string[]) => boolean
-  isTypes: (e: unknown, ...types: string[]) => boolean
-  test: (e: unknown, ...types: string[]) => boolean
-  types: (e: unknown, ...types: string[]) => boolean
-  is: (e: unknown, ...types: string[]) => boolean
-  isEmpty: (e: unknown) => boolean
-  empty: (e: unknown) => boolean
-  isNot: (e: unknown, ...types: string[]) => boolean
+  isError: typeof import('./fns.js').isError
+  error: typeof import('./fns.js').isError
+  err: typeof import('./fns.js').isError
+  isIterable: typeof import('./fns.js').isIterable
+  isIter: typeof import('./fns.js').isIterable
+  iterable: typeof import('./fns.js').isIterable
+  iter: typeof import('./fns.js').isIterable
+  isEmail: typeof import('./fns.js').isEmail
+  isMail: typeof import('./fns.js').isEmail
+  email: typeof import('./fns.js').isEmail
+  mail: typeof import('./fns.js').isEmail
+  isNull: typeof import('./fns.js').isNull
+  isNil: typeof import('./fns.js').isNull
+  null: typeof import('./fns.js').isNull
+  nil: typeof import('./fns.js').isNull
+  sym: typeof import('./fns.js').isSymbol
+  symbol: typeof import('./fns.js').isSymbol
+  isUndefinedOrNull: typeof import('./fns.js').isUndefinedOrNull
+  undefinedOrNull: typeof import('./fns.js').isUndefinedOrNull
+  undefinedOrNil: typeof import('./fns.js').isUndefinedOrNull
+  undefOrNull: typeof import('./fns.js').isUndefinedOrNull
+  undefOrNil: typeof import('./fns.js').isUndefinedOrNull
+  isBuffer: typeof import('./fns.js').isBuffer
+  buffer: typeof import('./fns.js').isBuffer
+  buff: typeof import('./fns.js').isBuffer
+  isArrayBufferView: typeof import('./fns.js').isArrayBufferView
+  bufView: typeof import('./fns.js').isArrayBufferView
+  arrBuffView: typeof import('./fns.js').isArrayBufferView
+  isPromise: typeof import('./fns.js').isPromise
+  promise: typeof import('./fns.js').isPromise
+  isThenable: typeof import('./fns.js').isPromise
+  isThen: typeof import('./fns.js').isPromise
+  thenable: typeof import('./fns.js').isPromise
+  then: typeof import('./fns.js').isPromise
+  isArguments: typeof import('./fns.js').isArguments
+  isArgs: typeof import('./fns.js').isArguments
+  arguments: typeof import('./fns.js').isArguments
+  args: typeof import('./fns.js').isArguments
+  isUUID: typeof import('./fns.js').isUUID
+  uuid: typeof import('./fns.js').isUUID
+  isType: typeof import('./fns.js').isType
+  testType: typeof import('./fns.js').isType
+  type: typeof import('./fns.js').isType
+  isTypes: typeof import('./fns.js').isType
+  test: typeof import('./fns.js').isType
+  types: typeof import('./fns.js').isType
+  is: typeof import('./fns.js').isType
+  isEmpty: typeof import('./fns.js').isEmpty
+  empty: typeof import('./fns.js').isEmpty
+  isNot: typeof import('./fns.js').isNot
   not: import('./lib.js').NotNamespace
-  isNeq: (e: unknown, ...types: string[]) => boolean
-  neq: (e: unknown, ...types: string[]) => boolean
+  isNeq: typeof import('./fns.js').isNot
+  neq: typeof import('./fns.js').isNot
   isArray: <P extends readonly ((e: unknown) => e is unknown)[]>(
     e: unknown,
     ...predicates: P
@@ -370,248 +112,142 @@ export const is: {
   ) => e is P extends readonly []
     ? unknown[]
     : (P[number] extends ((e: unknown) => e is infer U) ? U : never)[]
-  isBoolean: (e: unknown) => e is boolean
-  isBool: (e: unknown) => e is boolean
-  boolean: (e: unknown) => e is boolean
-  bool: (e: unknown) => e is boolean
-  isDefined: (e: unknown) => e is NonNullable<unknown>
-  isDef: (e: unknown) => e is NonNullable<unknown>
-  defined: (e: unknown) => e is NonNullable<unknown>
-  def: (e: unknown) => e is NonNullable<unknown>
-  isUndefined: (e: unknown) => e is undefined
-  isUndef: (e: unknown) => e is undefined
-  undefined: (e: unknown) => e is undefined
-  undef: (e: unknown) => e is undefined
-  isFunction: (e: unknown) => e is Function
-  isFunc: (e: unknown) => e is Function
-  isFn: (e: unknown) => e is Function
-  function: (e: unknown) => e is Function
-  func: (e: unknown) => e is Function
-  fn: (e: unknown) => e is Function
-  isAsyncFunction: (e: unknown) => e is (...args: unknown[]) => Promise<unknown>
-  isAsyncFunc: (e: unknown) => e is (...args: unknown[]) => Promise<unknown>
-  isAsyncFn: (e: unknown) => e is (...args: unknown[]) => Promise<unknown>
-  asyncFunction: (e: unknown) => e is (...args: unknown[]) => Promise<unknown>
-  asyncFunc: (e: unknown) => e is (...args: unknown[]) => Promise<unknown>
-  asyncFn: (e: unknown) => e is (...args: unknown[]) => Promise<unknown>
-  isGeneratorFunction: (e: unknown) => e is GeneratorFunction
-  isGeneratorFn: (e: unknown) => e is GeneratorFunction
-  isGeneratorFunc: (e: unknown) => e is GeneratorFunction
-  generator: (e: unknown) => e is GeneratorFunction
-  isGenerator: (e: unknown) => e is GeneratorFunction
-  generatorFn: (e: unknown) => e is GeneratorFunction
-  generatorFunc: (e: unknown) => e is GeneratorFunction
-  generatorFunction: (e: unknown) => e is GeneratorFunction
-  isNumber: (e: unknown) => e is number
-  isNum: (e: unknown) => e is number
-  number: (e: unknown) => e is number
-  num: (e: unknown) => e is number
-  isInteger: (e: unknown) => e is number
-  isInt: (e: unknown) => e is number
-  integer: (e: unknown) => e is number
-  int: (e: unknown) => e is number
-  isFloat: (e: unknown) => e is number
-  float: (e: unknown) => e is number
-  isObject: (e: unknown) => e is object
-  isObj: (e: unknown) => e is object
-  object: (e: unknown) => e is object
-  obj: (e: unknown) => e is object
-  isObjectNative: (e: unknown) => e is Record<string, unknown>
-  objectNative: (e: unknown) => e is Record<string, unknown>
-  isMergeableObject: (e: unknown) => e is Record<string, unknown>
-  mergeableObject: (e: unknown) => e is Record<string, unknown>
-  isMergeable: (e: unknown) => e is Record<string, unknown>
-  mergeable: (e: unknown) => e is Record<string, unknown>
-  isString: (e: unknown) => e is string
-  isStr: (e: unknown) => e is string
-  string: (e: unknown) => e is string
-  str: (e: unknown) => e is string
-  isRGBAObject: (e: unknown) => e is {
-    r: number
-    g: number
-    b: number
-    a: number
-  }
-  isRGBA: (e: unknown) => e is {
-    r: number
-    g: number
-    b: number
-    a: number
-  }
-  rgbaObject: (e: unknown) => e is {
-    r: number
-    g: number
-    b: number
-    a: number
-  }
-  rgba: (e: unknown) => e is {
-    r: number
-    g: number
-    b: number
-    a: number
-  }
-  isRGBObject: (e: unknown) => e is {
-    r: number
-    g: number
-    b: number
-  }
-  isRGB: (e: unknown) => e is {
-    r: number
-    g: number
-    b: number
-  }
-  rgbObject: (e: unknown) => e is {
-    r: number
-    g: number
-    b: number
-  }
-  rgb: (e: unknown) => e is {
-    r: number
-    g: number
-    b: number
-  }
-  isHexColor: (e: unknown) => boolean
-  isHex: (e: unknown) => boolean
-  hexColor: (e: unknown) => boolean
-  hex: (e: unknown) => boolean
-  isHexColor3: (e: unknown) => boolean
-  isHex3: (e: unknown) => boolean
-  hexColor3: (e: unknown) => boolean
-  hex3: (e: unknown) => boolean
-  isHexColor4: (e: unknown) => boolean
-  isHex4: (e: unknown) => boolean
-  hexColor4: (e: unknown) => boolean
-  hex4: (e: unknown) => boolean
-  isHexColor6: (e: unknown) => boolean
-  isHex6: (e: unknown) => boolean
-  hexColor6: (e: unknown) => boolean
-  hex6: (e: unknown) => boolean
-  isHexColor8: (e: unknown) => boolean
-  isHex8: (e: unknown) => boolean
-  hexColor8: (e: unknown) => boolean
-  hex8: (e: unknown) => boolean
-  isHexAlphaColor: (e: unknown) => boolean
-  isHexa: (e: unknown) => boolean
-  hexAlphaColor: (e: unknown) => boolean
-  hexa: (e: unknown) => boolean
-  isHexAlphaColor4: (e: unknown) => boolean
-  isHexa4: (e: unknown) => boolean
-  hexAlphaColor4: (e: unknown) => boolean
-  hexa4: (e: unknown) => boolean
-  isHexAlphaColor8: (e: unknown) => boolean
-  isHexa8: (e: unknown) => boolean
-  hexAlphaColor8: (e: unknown) => boolean
-  hexa8: (e: unknown) => boolean
-  isColor: (e: unknown) => boolean
-  isCol: (e: unknown) => boolean
-  color: (e: unknown) => boolean
-  col: (e: unknown) => boolean
-  isComparable: (a: unknown) => a is string | number | boolean
-  Comparable: (a: unknown) => a is string | number | boolean
-  comparable: (a: unknown) => a is string | number | boolean
-  isDate: (e: unknown) => e is Date
-  isTime: (e: unknown) => e is Date
-  date: (e: unknown) => e is Date
-  time: (e: unknown) => e is Date
-  isRegExp: (e: unknown) => e is RegExp
-  isRegex: (e: unknown) => e is RegExp
-  regExp: (e: unknown) => e is RegExp
-  regexp: (e: unknown) => e is RegExp
-  regex: (e: unknown) => e is RegExp
-  isTruthy: (e: unknown) => boolean
-  truthy: (e: unknown) => boolean
-  isFalsy: (e: unknown) => boolean
-  falsy: (e: unknown) => boolean
-  isLengthGreater: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  isLengthGreaterOrEqual: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  isLengthSmaller: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  isLengthSmallerOrEqual: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  isLengthEqual: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  isMap: (a: unknown) => a is Map<unknown, unknown>
-  map: (a: unknown) => a is Map<unknown, unknown>
-  isSet: (a: unknown) => a is Set<unknown>
-  set: (a: unknown) => a is Set<unknown>
-  isWeakMap: (a: unknown) => a is WeakMap<any, unknown>
-  weakMap: (a: unknown) => a is WeakMap<any, unknown>
-  isWeakSet: (a: unknown) => a is WeakSet<any>
-  weakSet: (a: unknown) => a is WeakSet<any>
-  every: <T>(arr: T | T[], t: ((v: T) => boolean) | string) => boolean
-  all: <T>(arr: T | T[], t: ((v: T) => boolean) | string) => boolean
-  some: <T>(arr: T | T[], t: ((v: T) => boolean) | string) => boolean
-  none: <T>(arr: T | T[], t: ((v: T) => boolean) | string) => boolean
-  instance: <T>(e: unknown, t: new (...args: any[]) => T) => e is T
-  instanceof: <T>(e: unknown, t: new (...args: any[]) => T) => e is T
-  instanceOf: <T>(e: unknown, t: new (...args: any[]) => T) => e is T
+  isBoolean: typeof import('./fns.js').isBoolean
+  isBool: typeof import('./fns.js').isBoolean
+  boolean: typeof import('./fns.js').isBoolean
+  bool: typeof import('./fns.js').isBoolean
+  isDefined: typeof import('./fns.js').isDefined
+  isDef: typeof import('./fns.js').isDefined
+  defined: typeof import('./fns.js').isDefined
+  def: typeof import('./fns.js').isDefined
+  isUndefined: typeof import('./fns.js').isUndefined
+  isUndef: typeof import('./fns.js').isUndefined
+  undefined: typeof import('./fns.js').isUndefined
+  undef: typeof import('./fns.js').isUndefined
+  isFunction: typeof import('./fns.js').isFunction
+  isFunc: typeof import('./fns.js').isFunction
+  isFn: typeof import('./fns.js').isFunction
+  function: typeof import('./fns.js').isFunction
+  func: typeof import('./fns.js').isFunction
+  fn: typeof import('./fns.js').isFunction
+  isAsyncFunction: typeof import('./fns.js').isAsyncFunction
+  isAsyncFunc: typeof import('./fns.js').isAsyncFunction
+  isAsyncFn: typeof import('./fns.js').isAsyncFunction
+  asyncFunction: typeof import('./fns.js').isAsyncFunction
+  asyncFunc: typeof import('./fns.js').isAsyncFunction
+  asyncFn: typeof import('./fns.js').isAsyncFunction
+  isGeneratorFunction: typeof import('./fns.js').isGeneratorFunction
+  isGeneratorFn: typeof import('./fns.js').isGeneratorFunction
+  isGeneratorFunc: typeof import('./fns.js').isGeneratorFunction
+  generator: typeof import('./fns.js').isGeneratorFunction
+  isGenerator: typeof import('./fns.js').isGeneratorFunction
+  generatorFn: typeof import('./fns.js').isGeneratorFunction
+  generatorFunc: typeof import('./fns.js').isGeneratorFunction
+  generatorFunction: typeof import('./fns.js').isGeneratorFunction
+  isNumber: typeof import('./fns.js').isNumber
+  isNum: typeof import('./fns.js').isNumber
+  number: typeof import('./fns.js').isNumber
+  num: typeof import('./fns.js').isNumber
+  isInteger: typeof import('./fns.js').isInteger
+  isInt: typeof import('./fns.js').isInteger
+  integer: typeof import('./fns.js').isInteger
+  int: typeof import('./fns.js').isInteger
+  isFloat: typeof import('./fns.js').isFloat
+  float: typeof import('./fns.js').isFloat
+  isObject: typeof import('./fns.js').isObject
+  isObj: typeof import('./fns.js').isObject
+  object: typeof import('./fns.js').isObject
+  obj: typeof import('./fns.js').isObject
+  isObjectNative: typeof import('./fns.js').isObjectNative
+  objectNative: typeof import('./fns.js').isObjectNative
+  isMergeableObject: typeof import('./fns.js').isMergeableObject
+  mergeableObject: typeof import('./fns.js').isMergeableObject
+  isMergeable: typeof import('./fns.js').isMergeableObject
+  mergeable: typeof import('./fns.js').isMergeableObject
+  isString: typeof import('./fns.js').isString
+  isStr: typeof import('./fns.js').isString
+  string: typeof import('./fns.js').isString
+  str: typeof import('./fns.js').isString
+  isRGBAObject: typeof import('./fns.js').isRGBAValue
+  isRGBA: typeof import('./fns.js').isRGBAValue
+  rgbaObject: typeof import('./fns.js').isRGBAValue
+  rgba: typeof import('./fns.js').isRGBAValue
+  isRGBObject: typeof import('./fns.js').isRGBValue
+  isRGB: typeof import('./fns.js').isRGBValue
+  rgbObject: typeof import('./fns.js').isRGBValue
+  rgb: typeof import('./fns.js').isRGBValue
+  isHexColor: typeof import('./fns.js').isHexColor
+  isHex: typeof import('./fns.js').isHexColor
+  hexColor: typeof import('./fns.js').isHexColor
+  hex: typeof import('./fns.js').isHexColor
+  isHexColor3: typeof import('./fns.js').isHexColor3
+  isHex3: typeof import('./fns.js').isHexColor3
+  hexColor3: typeof import('./fns.js').isHexColor3
+  hex3: typeof import('./fns.js').isHexColor3
+  isHexColor4: typeof import('./fns.js').isHexColor4
+  isHex4: typeof import('./fns.js').isHexColor4
+  hexColor4: typeof import('./fns.js').isHexColor4
+  hex4: typeof import('./fns.js').isHexColor4
+  isHexColor6: typeof import('./fns.js').isHexColor6
+  isHex6: typeof import('./fns.js').isHexColor6
+  hexColor6: typeof import('./fns.js').isHexColor6
+  hex6: typeof import('./fns.js').isHexColor6
+  isHexColor8: typeof import('./fns.js').isHexColor8
+  isHex8: typeof import('./fns.js').isHexColor8
+  hexColor8: typeof import('./fns.js').isHexColor8
+  hex8: typeof import('./fns.js').isHexColor8
+  isHexAlphaColor: typeof import('./fns.js').isHexAlphaColor
+  isHexa: typeof import('./fns.js').isHexAlphaColor
+  hexAlphaColor: typeof import('./fns.js').isHexAlphaColor
+  hexa: typeof import('./fns.js').isHexAlphaColor
+  isHexAlphaColor4: typeof import('./fns.js').isHexAlphaColor4
+  isHexa4: typeof import('./fns.js').isHexAlphaColor4
+  hexAlphaColor4: typeof import('./fns.js').isHexAlphaColor4
+  hexa4: typeof import('./fns.js').isHexAlphaColor4
+  isHexAlphaColor8: typeof import('./fns.js').isHexAlphaColor8
+  isHexa8: typeof import('./fns.js').isHexAlphaColor8
+  hexAlphaColor8: typeof import('./fns.js').isHexAlphaColor8
+  hexa8: typeof import('./fns.js').isHexAlphaColor8
+  isColor: typeof import('./fns.js').isColor
+  isCol: typeof import('./fns.js').isColor
+  color: typeof import('./fns.js').isColor
+  col: typeof import('./fns.js').isColor
+  isComparable: typeof import('./fns.js').isComparable
+  Comparable: typeof import('./fns.js').isComparable
+  comparable: typeof import('./fns.js').isComparable
+  isDate: typeof import('./fns.js').isDate
+  isTime: typeof import('./fns.js').isDate
+  date: typeof import('./fns.js').isDate
+  time: typeof import('./fns.js').isDate
+  isRegExp: typeof import('./fns.js').isRegExp
+  isRegex: typeof import('./fns.js').isRegExp
+  regExp: typeof import('./fns.js').isRegExp
+  regexp: typeof import('./fns.js').isRegExp
+  regex: typeof import('./fns.js').isRegExp
+  isTruthy: typeof import('./fns.js').isTruthy
+  truthy: typeof import('./fns.js').isTruthy
+  isFalsy: typeof import('./fns.js').isFalsy
+  falsy: typeof import('./fns.js').isFalsy
+  isLengthGreater: typeof import('./fns.js').isLengthGreater
+  isLengthGreaterOrEqual: typeof import('./fns.js').isLengthGreaterOrEqual
+  isLengthSmaller: typeof import('./fns.js').isLengthSmaller
+  isLengthSmallerOrEqual: typeof import('./fns.js').isLengthSmallerOrEqual
+  isLengthEqual: typeof import('./fns.js').isLengthEqual
+  isMap: typeof import('./fns.js').isMap
+  map: typeof import('./fns.js').isMap
+  isSet: typeof import('./fns.js').isSet
+  set: typeof import('./fns.js').isSet
+  isWeakMap: typeof import('./fns.js').isWeakMap
+  weakMap: typeof import('./fns.js').isWeakMap
+  isWeakSet: typeof import('./fns.js').isWeakSet
+  weakSet: typeof import('./fns.js').isWeakSet
+  every: typeof import('./fns.js').isEvery
+  all: typeof import('./fns.js').isEvery
+  some: typeof import('./fns.js').isSome
+  none: typeof import('./fns.js').isNone
+  instance: typeof import('./fns.js').isInstanceOf
+  instanceof: typeof import('./fns.js').isInstanceOf
+  instanceOf: typeof import('./fns.js').isInstanceOf
   isCase: ((s: unknown, c?: 'up' | 'down') => boolean) & {
     upper: (s: unknown) => boolean
     lower: (s: unknown) => boolean
@@ -620,283 +256,31 @@ export const is: {
     upper: (s: unknown) => boolean
     lower: (s: unknown) => boolean
   }
-  isUpperCase: (s: unknown) => s is string
-  upperCase: (s: unknown) => s is string
-  isLowerCase: (s: unknown) => s is string
-  lowerCase: (s: unknown) => s is string
-  isIp: {
-    (a: unknown): boolean
-    v4: (a: unknown) => boolean
-    v6: (a: unknown) => boolean
-  }
-  ip: {
-    (a: unknown): boolean
-    v4: (a: unknown) => boolean
-    v6: (a: unknown) => boolean
-  }
-  isIPv4: (a: unknown) => boolean
-  ipv4: (a: unknown) => boolean
-  v4: (a: unknown) => boolean
-  isIPv6: (a: unknown) => boolean
-  ipv6: (a: unknown) => boolean
-  v6: (a: unknown) => boolean
-  ipV4: (a: unknown) => boolean
-  ipV6: (a: unknown) => boolean
-  same: (a: unknown, b: unknown) => boolean
-  sameType: (a: unknown, b: unknown) => boolean
-  isSameType: (a: unknown, b: unknown) => boolean
-  isSame: (a: unknown, b: unknown) => boolean
-  ownProp: <K extends string | number | symbol>(o: unknown, k: K) => o is Record<K, unknown>
-  prop: <K extends string | number | symbol>(o: unknown, k: K) => o is Record<K, unknown>
-  ownProperty: <K extends string | number | symbol>(o: unknown, k: K) => o is Record<K, unknown>
-  isOwnProp: <K extends string | number | symbol>(o: unknown, k: K) => o is Record<K, unknown>
-  isOwnProperty: <K extends string | number | symbol>(o: unknown, k: K) => o is Record<K, unknown>
-  isModule: (s: unknown) => s is object & {
-    [Symbol.toStringTag]: 'Module'
-  }
-  module: (s: unknown) => s is object & {
-    [Symbol.toStringTag]: 'Module'
-  }
-  eq: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  equal: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  gt: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  bigger: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  biggerequal: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  greater: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  greaterequal: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  gte: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  gteq: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  lower: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  smaller: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  lt: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  lowerequal: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  smallerequal: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  lte: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
-  lteq: {
-    /**
-     * @overload
-     * @param {unknown} a
-     * @param {unknown} b
-     * @returns {boolean}
-     */
-    (a: unknown, b: unknown): boolean
-    /**
-     * @overload
-     * @param {unknown} a
-     * @returns {(c: unknown) => boolean}
-     */
-    (a: unknown): (c: unknown) => boolean
-  }
+  isUpperCase: typeof import('./fns.js').isUpperCase
+  upperCase: typeof import('./fns.js').isUpperCase
+  isLowerCase: typeof import('./fns.js').isLowerCase
+  lowerCase: typeof import('./fns.js').isLowerCase
+  isIp: typeof import('./fns.js').isIp
+  ip: typeof import('./fns.js').isIp
+  isIPv4: typeof import('./fns.js').isIPv4
+  ipv4: typeof import('./fns.js').isIPv4
+  v4: typeof import('./fns.js').isIPv4
+  isIPv6: typeof import('./fns.js').isIPv6
+  ipv6: typeof import('./fns.js').isIPv6
+  v6: typeof import('./fns.js').isIPv6
+  ipV4: typeof import('./fns.js').isIPv4
+  ipV6: typeof import('./fns.js').isIPv6
+  same: typeof import('./fns.js').isSameType
+  sameType: typeof import('./fns.js').isSameType
+  isSameType: typeof import('./fns.js').isSameType
+  isSame: typeof import('./fns.js').isSameType
+  ownProp: typeof import('./fns.js').isOwnProp
+  prop: typeof import('./fns.js').isOwnProp
+  ownProperty: typeof import('./fns.js').isOwnProp
+  isOwnProp: typeof import('./fns.js').isOwnProp
+  isOwnProperty: typeof import('./fns.js').isOwnProp
+  isModule: typeof import('./fns.js').isModule
+  module: typeof import('./fns.js').isModule
 }
-export const not: import('./lib.js').NotNamespace
+export declare const not: import('./lib.js').NotNamespace
 export default is
