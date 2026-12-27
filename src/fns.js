@@ -2,21 +2,23 @@
 
 /**
  * Check if a value is an Array
- * @type {<P extends readonly ((e: unknown) => e is unknown)[]>(e: unknown, ...predicates: P) => e is P extends readonly [] ? unknown[] : (P[number] extends (e: unknown) => e is infer U ? U : never)[]}
  */
-export const isArray = (e, ...predicates) => {
-  if (!Array.isArray(e)) {
-    return false
-  }
+export const isArray =
+  /** @type {<P extends readonly ((e: unknown) => e is unknown)[]>(e: unknown, ...predicates: P) => e is P extends readonly [] ? unknown[] : (P[number] extends (e: unknown) => e is infer U ? U : never)[]} */ (
+    (e, ...predicates) => {
+      if (!Array.isArray(e)) {
+        return false
+      }
 
-  // If no predicates provided, just check if it's an array
-  if (predicates.length === 0) {
-    return true
-  }
+      // If no predicates provided, just check if it's an array
+      if (predicates.length === 0) {
+        return true
+      }
 
-  // Each element must pass at least one predicate
-  return e.every(element => predicates.some(predicate => predicate(element)))
-}
+      // Each element must pass at least one predicate
+      return e.every(element => predicates.some(predicate => predicate(element)))
+    }
+  )
 
 /**
  * Check if a value is a boolean
@@ -266,7 +268,9 @@ export const compareCount = (len, e) => getLength(len) === getLength(e)
  * @param {unknown} [b]
  * @returns {boolean | ((c: unknown) => boolean)}
  */
-export const isLengthEqual = (a, b) => (isDefined(b) ? compareCount(a, b) : b => compareCount(a, b))
+export function isLengthEqual(a, b) {
+  return isDefined(b) ? compareCount(a, b) : b => compareCount(a, b)
+}
 
 /**
  * @overload
@@ -285,8 +289,9 @@ export const isLengthEqual = (a, b) => (isDefined(b) ? compareCount(a, b) : b =>
  * @param {unknown} [b]
  * @returns {boolean | ((c: unknown) => boolean)}
  */
-export const isLengthGreater = (a, b) =>
-  isDefined(b) ? getLength(a) > getLength(b) : c => getLength(a) > getLength(c)
+export function isLengthGreater(a, b) {
+  return isDefined(b) ? getLength(a) > getLength(b) : c => getLength(a) > getLength(c)
+}
 
 /**
  * @overload
@@ -305,8 +310,9 @@ export const isLengthGreater = (a, b) =>
  * @param {unknown} [b]
  * @returns {boolean | ((c: unknown) => boolean)}
  */
-export const isLengthGreaterOrEqual = (a, b) =>
-  isDefined(b) ? getLength(a) >= getLength(b) : c => getLength(a) >= getLength(c)
+export function isLengthGreaterOrEqual(a, b) {
+  return isDefined(b) ? getLength(a) >= getLength(b) : c => getLength(a) >= getLength(c)
+}
 
 /**
  * @overload
@@ -325,8 +331,9 @@ export const isLengthGreaterOrEqual = (a, b) =>
  * @param {unknown} [b]
  * @returns {boolean | ((c: unknown) => boolean)}
  */
-export const isLengthSmaller = (a, b) =>
-  isDefined(b) ? getLength(a) < getLength(b) : c => getLength(a) < getLength(c)
+export function isLengthSmaller(a, b) {
+  return isDefined(b) ? getLength(a) < getLength(b) : c => getLength(a) < getLength(c)
+}
 
 /**
  * @overload
@@ -345,8 +352,9 @@ export const isLengthSmaller = (a, b) =>
  * @param {unknown} [b]
  * @returns {boolean | ((c: unknown) => boolean)}
  */
-export const isLengthSmallerOrEqual = (a, b) =>
-  isDefined(b) ? getLength(a) <= getLength(b) : c => getLength(a) <= getLength(c)
+export function isLengthSmallerOrEqual(a, b) {
+  return isDefined(b) ? getLength(a) <= getLength(b) : c => getLength(a) <= getLength(c)
+}
 
 /**
  * Check if a value is empty
